@@ -1,0 +1,87 @@
+use crate::prelude::*;
+
+#[derive(Default, Clone)]
+pub struct Cannon {
+    pub roundsPerSec: Option<Don>,
+    pub roundsPerBurst: Option<i32>,
+    pub explosive: Option<Explosive>,
+    pub pattern: Option<Pattern>,
+    pub burstyness: Option<Don>,
+    pub muzzleVel: Option<Don>,
+    pub spread: Option<Don>,
+    pub rangeStdDev: Option<Don>,
+    pub power: Option<Don>,
+    pub damage: Option<Don>,
+    pub range: Option<Don>,
+    pub explodeRadius: Option<Don>,
+    pub color: Option<Don>,
+    pub projectileSize: Option<Don>,
+    pub fragment: Option<Box<Cannon>>,
+}
+flags!(Explosive {
+    ENABLED,
+    FINAL,
+    PROXIMITY,
+    FRAG_IMPACT,
+    FRAG_FINAL,
+    FRAG_PROXIMITY,
+    FRAG_NOFLASH,
+});
+flags!(Pattern {
+    RANDOM,
+    CONSTANT,
+    SPIRAL,
+    WAVE,
+    ABSOLUTE,
+});
+some_box_setters!(Cannon { fragment: Cannon });
+some_setters!(Cannon {
+    roundsPerSec: Don,
+    roundsPerBurst: i32,
+    explosive: Explosive,
+    pattern: Pattern,
+    burstyness: Don,
+    muzzleVel: Don,
+    spread: Don,
+    rangeStdDev: Don,
+    power: Don,
+    damage: Don,
+    range: Don,
+    explodeRadius: Don,
+    color: Don,
+    projectileSize: Don,
+});
+impl_display!(Cannon {
+    roundsPerSec,
+    roundsPerBurst,
+    explosive,
+    pattern,
+    burstyness,
+    muzzleVel,
+    spread,
+    rangeStdDev,
+    power,
+    damage,
+    range,
+    explodeRadius,
+    color,
+    projectileSize,
+    fragment,
+});
+none_const!(Cannon {
+    roundsPerSec,
+    roundsPerBurst,
+    explosive,
+    pattern,
+    burstyness,
+    muzzleVel,
+    spread,
+    rangeStdDev,
+    power,
+    damage,
+    range,
+    explodeRadius,
+    color,
+    projectileSize,
+    fragment,
+});
