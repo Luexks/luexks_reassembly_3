@@ -31,9 +31,17 @@ impl Fleets {
         Self(fleets.to_vec())
     }
 }
-pub fn fleet<const N: usize, T: Into<Do2> + Clone>(id: i32, distribution: [T; N]) -> (i32, Vec<Do2>) {
+pub fn fleet<const N: usize, T: Into<Do2> + Clone>(
+    id: i32,
+    distribution: [T; N],
+) -> (i32, Vec<Do2>) {
     (
         id,
-        distribution.as_ref().to_vec().into_iter().map(|x| x.into()).collect()
+        distribution
+            .as_ref()
+            .to_vec()
+            .into_iter()
+            .map(|x| x.into())
+            .collect(),
     )
 }

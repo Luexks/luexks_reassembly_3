@@ -18,6 +18,7 @@ pub mod shape_scale_tool;
 pub mod shape_tool;
 pub mod star_tool;
 pub mod tool_shape_id;
+pub mod compound_circle_shroud_shape_tools;
 
 pub mod prelude {
     pub use super::adapter_tool::*;
@@ -33,4 +34,5 @@ pub mod prelude {
     pub use super::right_tri_tool::*;
     pub use super::star_tool::*;
     pub use super::tool_shape_id::*;
+    pub use super::compound_circle_shroud_shape_tools::*;
 }

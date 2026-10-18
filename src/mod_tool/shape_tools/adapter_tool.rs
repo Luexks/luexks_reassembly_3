@@ -3,17 +3,15 @@ use crate::{mod_tool::shape_tools::rectangle_tool::rectangle_tool, prelude::*};
 impl ModTool {
     pub fn grid_adapter_tool(&mut self, scale_count: usize, port_flags: PortFlags) -> ToolShapeId {
         let shape_scale = self.shape_scale;
-        self.adapter_tool_sym(
-            rectangle_tool(
-                (0..=scale_count)
-                    .map(|i| (shape_scale * (i + 1) as f32, shape_scale * (i + 1) as f32))
-                    .collect::<Vec<_>>(),
-                10.,
-            ),
-            0,
-            1,
-            port_flags,
-        )
+        let spacing = self.port_spacing;
+        let shapes = self.r#mod.shapes.get_or_insert_default();
+        let shape_id = id(&mut self.current_shape_id);
+        let tool_shape_id = shapes.len();
+        shapes.push(Shape::new(
+            shape_id,
+            grid_adapter_tool(scale_count, port_flags, spacing, shape_scale),
+        ));
+        ToolShapeId::Custom(tool_shape_id, shape_id)
     }
 
     pub fn adapter_tool_sym(
@@ -82,4 +80,26 @@ pub fn adapter_tool(
             )
         })
         .collect()
+}
+
+pub fn grid_adapter_tool(
+    scale_count: usize,
+    port_flags: PortFlags,
+    spacing: impl Into<Don>,
+    shape_scale: impl Into<Don>,
+) -> Vec<Scale> {
+    let spacing = spacing.into().f();
+    let shape_scale = shape_scale.into().f();
+    adapter_tool(
+        rectangle_tool(
+            (0..=scale_count)
+                .map(|i| (shape_scale * (i + 1) as f32, shape_scale * (i + 1) as f32))
+                .collect::<Vec<_>>(),
+            10.,
+        ),
+        0,
+        1,
+        port_flags,
+        spacing,
+    )
 }

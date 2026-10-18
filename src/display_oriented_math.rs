@@ -305,6 +305,11 @@ pub struct Do2(pub Don, pub Don);
 pub fn do2(x: f32, y: f32) -> Do2 {
     Do2(don(x), don(y))
 }
+impl Do2 {
+    pub fn f(self) -> (f32, f32) {
+        (self.0.into(), self.1.into())
+    }
+}
 impl Add<f32> for Do2 {
     type Output = Self;
     fn add(self, rhs: f32) -> Self {
@@ -358,6 +363,11 @@ impl Div for Do2 {
 pub struct Do3(Don, Don, Don);
 pub fn do3(x: f32, y: f32, z: f32) -> Do3 {
     Do3(don(x), don(y), don(z))
+}
+impl Do3 {
+    pub fn f(self) -> (f32, f32, f32) {
+        (self.0.into(), self.1.into(), self.2.into())
+    }
 }
 impl Add<f32> for Do3 {
     type Output = Self;

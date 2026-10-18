@@ -2,12 +2,12 @@ use crate::prelude::*;
 
 #[derive(Default, Clone)]
 pub struct ChamferedRectangle<T: Into<Don> + Clone> {
-    width: T,
-    height: T,
-    top_right_chamfer: Chamfer<T>,
-    top_left_chamfer: Chamfer<T>,
-    bottom_right_chamfer: Chamfer<T>,
-    bottom_left_chamfer: Chamfer<T>,
+    pub width: T,
+    pub height: T,
+    pub top_right_chamfer: Chamfer<T>,
+    pub top_left_chamfer: Chamfer<T>,
+    pub bottom_right_chamfer: Chamfer<T>,
+    pub bottom_left_chamfer: Chamfer<T>,
 }
 #[derive(Default, Clone)]
 pub enum Chamfer<T: Into<Don> + Clone> {
@@ -118,7 +118,7 @@ fn chamfered_rectangle_scale<T: Into<Don> + Clone>(
         NoPorts(dist) => {
             let dist = dist.into();
             verts.push(Do2(-half_width.clone(), half_height.clone() - dist.clone()));
-            verts.push(Do2(-half_width.clone() + dist, -half_height.clone()));
+            verts.push(Do2(-half_width.clone() + dist, half_height.clone()));
             side += 1;
         }
         WithPorts(dist) => {

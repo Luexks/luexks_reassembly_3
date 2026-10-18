@@ -45,12 +45,12 @@ pub fn isotri_tool(
         .map(|i| {
             let length = shape_scale * (i + 1) as f32;
             let (b, c) = if point_forwards {
-                ((length * cos, length * sin), (length * cos, -length * sin))
-            } else {
                 (
                     (-length * cos, -length * sin),
                     (-length * cos, length * sin),
                 )
+            } else {
+                ((length * cos, length * sin), (length * cos, -length * sin))
             };
             Scale::new(
                 [a, b, c],

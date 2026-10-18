@@ -24,6 +24,15 @@ impl Scale {
             ..Default::default()
         }
     }
+    pub fn from_verts(verts: impl IntoIterator<Item = impl Into<Do2>>) -> Self {
+        Self {
+            verts: verts
+                .into_iter()
+                .map(|vert| vert.into())
+                .collect::<Vec<_>>(),
+            ..Default::default()
+        }
+    }
     pub fn raw(mut self, raw: String) -> Self {
         self.raw = Some(raw);
         self
@@ -46,7 +55,7 @@ impl Scale {
     }
     pub fn remove_ports_on_sides(mut self, sides: impl AsRef<[i32]>) -> Self {
         let sides = sides.as_ref();
-        self.ports.retain(|port| sides.contains(&port.0));
+        self.ports.retain(|port| !sides.contains(&port.0));
         self
     }
     pub fn add_port(mut self, port: Port) -> Self {
@@ -57,6 +66,20 @@ impl Scale {
         let ports = ports.as_ref();
         self.ports.extend_from_slice(ports);
         self
+    }
+    pub fn none_side(mut self, side: i32) -> Self {
+        self = self.remove_ports_on_side(side);
+        self.add_port(Port::none(side))
+    }
+    pub fn none_sides(self, sides: impl AsRef<[i32]>) -> Self {
+        let sides = sides.as_ref();
+        self.remove_ports_on_sides(sides).add_ports(
+            sides
+                .as_ref()
+                .iter()
+                .map(|side| Port::none(*side))
+                .collect::<Vec<_>>(),
+        )
     }
 }
 use std::fmt::*;

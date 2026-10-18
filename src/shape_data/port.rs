@@ -33,5 +33,11 @@ impl Port {
     pub fn middle(side: i32, port_flags: PortFlags) -> Self {
         Self(side, don(1) / don(2), port_flags)
     }
+    pub fn none(side: i32) -> Self {
+        Self(side, don(0), PortFlags::NONE)
+    }
+    pub fn normal(side: i32, pos: impl Into<Don>) -> Self {
+        Self(side, pos.into(), PortFlags::none())
+    }
 }
 pub const SHROUD_PORT: Port = Port(0, Don(Num::Num(0.), Vec::new()), PortFlags::none());
