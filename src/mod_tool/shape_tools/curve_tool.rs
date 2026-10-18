@@ -65,13 +65,7 @@ impl ModTool {
         let shape_id = id(current_shape_id);
         shapes.push(Shape::new(
             shape_id,
-            curve_tool_asym(
-                v,
-                segment_count,
-                port_flags,
-                negative,
-                spacing,
-            ),
+            curve_tool_asym(v, segment_count, port_flags, negative, spacing),
         ));
         let mirror_shape_id = id(current_shape_id);
         let mirror_tool_shape_id = shapes.len();
@@ -187,8 +181,8 @@ pub fn curve_double_segment_tool(
         ];
         let ports = verts.to_standard_ports(spacing, port_flags);
         Scale::new(verts, ports)
-            // .remove_ports_on_sides([0, 2, 3, 5])
-            // .add_ports([Port::none(0), Port::none(2), Port::none(3), Port::none(5)])
+        // .remove_ports_on_sides([0, 2, 3, 5])
+        // .add_ports([Port::none(0), Port::none(2), Port::none(3), Port::none(5)])
     }));
     scales
 }
@@ -212,17 +206,12 @@ pub fn curve_tool_asym<T: Into<Don> + Clone>(
             verts.push(do2(0., y));
             verts.extend((0..segment_count - 1).map(|i| {
                 if negative {
-                    let (sin, cos) = (FRAC_PI_2 + angle_step * (segment_count - 1 - i) as f32).sin_cos();
-                    do2(
-                        x - x * cos,
-                        y - y * sin,
-                    )
+                    let (sin, cos) =
+                        (FRAC_PI_2 + angle_step * (segment_count - 1 - i) as f32).sin_cos();
+                    do2(x - x * cos, y - y * sin)
                 } else {
                     let (sin, cos) = (FRAC_PI_2 + angle_step * (1 + i) as f32).sin_cos();
-                    do2(
-                        x * cos,
-                        y * sin,
-                    )
+                    do2(x * cos, y * sin)
                 }
             }));
             verts.push(do2(x, 0.));
@@ -254,11 +243,9 @@ pub fn curve_tool_asym_horizontally_even<T: Into<Don> + Clone>(
                     // let (sin, cos) = (FRAC_PI_2 + angle_step * (segment_count - 1 - i) as f32).sin_cos();
                     let segment_x = x / (segment_count) as f32 * (1 + i) as f32;
                     // let segment_y = y * (1. + (segment_x - x) / x);
-                    let segment_y = y * (1. - (1. - (segment_x - x) * (segment_x - x) / x / x).sqrt());
-                    do2(
-                        segment_x,
-                        segment_y,
-                    )
+                    let segment_y =
+                        y * (1. - (1. - (segment_x - x) * (segment_x - x) / x / x).sqrt());
+                    do2(segment_x, segment_y)
                 } else {
                     // let angle = FRAC_PI_2 + angle_step * (1 + i) as f32;
                     let segment_x = x / (segment_count) as f32 * (1 + i) as f32;
@@ -266,11 +253,8 @@ pub fn curve_tool_asym_horizontally_even<T: Into<Don> + Clone>(
                     // let segment_y = angle.sin() * y;
                     // let segment_y = (2. * (y / (segment_count) as f32 * (1 + i) as f32).powi(2) - (y / (segment_count) as f32 * (1 + i) as f32).powi(2)).sqrt();
                     // let segment_y = (y * y * (1. - segment_x * segment_x / x / x)).sqrt();
-                    let segment_y = y * ((1. - segment_x * segment_x / x / x)).sqrt();
-                    do2(
-                        segment_x,
-                        segment_y,
-                    )
+                    let segment_y = y * (1. - segment_x * segment_x / x / x).sqrt();
+                    do2(segment_x, segment_y)
                 }
             }));
             verts.push(do2(x, 0.));
@@ -299,17 +283,12 @@ pub fn curve_tool_asym_horizontally_specified<T: Into<Don> + Clone>(
             verts.extend(x_pos_fractions.into_iter().map(|segment_x| {
                 let segment_x = segment_x * x;
                 if negative {
-                    let segment_y = y * (1. - (1. - (segment_x - x) * (segment_x - x) / x / x).sqrt());
-                    do2(
-                        segment_x,
-                        segment_y,
-                    )
+                    let segment_y =
+                        y * (1. - (1. - (segment_x - x) * (segment_x - x) / x / x).sqrt());
+                    do2(segment_x, segment_y)
                 } else {
-                    let segment_y = y * ((1. - segment_x * segment_x / x / x)).sqrt();
-                    do2(
-                        segment_x,
-                        segment_y,
-                    )
+                    let segment_y = y * (1. - segment_x * segment_x / x / x).sqrt();
+                    do2(segment_x, segment_y)
                 }
             }));
             verts.push(do2(x, 0.));
