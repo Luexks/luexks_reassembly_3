@@ -5,6 +5,7 @@ pub mod file_tools;
 pub mod raw_tools_macro;
 pub mod region_tools;
 pub mod shape_tools;
+pub mod ship_tools;
 
 pub mod prelude {
     pub use super::ModTool;
@@ -13,6 +14,7 @@ pub mod prelude {
     // pub use super::region_tools::prelude::*;
     pub use super::file_tools::*;
     pub use super::shape_tools::prelude::*;
+    pub use super::ship_tools::prelude::*;
 }
 
 pub struct ModTool {
@@ -24,6 +26,7 @@ pub struct ModTool {
     pub single_region_behaviour: bool,
     pub shape_scale: f32,
     pub port_spacing: f32,
+    pub ship_management_setting_without_cl_argument: ShipManagementSetting,
 }
 impl ModTool {
     pub fn new(user: &str, name: &str, base_block_id: i32, base_shape_id: i32) -> Self {
@@ -36,6 +39,7 @@ impl ModTool {
             single_region_behaviour: true,
             shape_scale: 10.,
             port_spacing: 10.,
+            ship_management_setting_without_cl_argument: ShipManagementSetting::DoNothing,
         }
     }
     pub fn write(&self) {

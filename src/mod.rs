@@ -9,6 +9,7 @@ pub const BLOCKS: &str = "blocks.lua";
 pub const SHAPES: &str = "shapes.lua";
 pub const FACTIONS: &str = "factions.lua";
 pub const REGIONS: &str = "regions.lua";
+pub const SHIPS: &str = "ships";
 
 #[derive(Default, Clone)]
 pub struct Mod {
