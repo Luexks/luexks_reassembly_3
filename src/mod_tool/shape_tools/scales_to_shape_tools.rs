@@ -21,4 +21,8 @@ impl ModTool {
         let shape = Shape::new(0, Vec::from([scale.remove_ports().add_port(SHROUD_PORT)]));
         self.shape(shape)
     }
+    pub fn verts_to_shroud_shape(&mut self, verts: Vec<Do2>) -> ToolShapeId {
+        let shape = Shape::new(0, Vec::from([Scale::from_verts(verts).add_port(SHROUD_PORT)]));
+        self.shape(shape)
+    }
 }

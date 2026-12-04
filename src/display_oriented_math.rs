@@ -309,6 +309,12 @@ impl Do2 {
     pub fn f(self) -> (f32, f32) {
         (self.0.into(), self.1.into())
     }
+    pub fn flip_x(self) -> Self {
+        Self(-self.0, self.1)
+    }
+    pub fn flip_y(self) -> Self {
+        Self(self.0, -self.1)
+    }
 }
 impl Add<f32> for Do2 {
     type Output = Self;
@@ -358,6 +364,18 @@ impl Div for Do2 {
         Do2(self.0 / rhs.0, self.1 / rhs.1)
     }
 }
+impl Neg for Do2 {
+    type Output = Do2;
+    fn neg(self) -> Self::Output {
+        Self(-self.0, -self.1)
+    }
+}
+impl Neg for &Do2 {
+    type Output = Do2;
+    fn neg(self) -> Self::Output {
+        Do2(-self.0.clone(), -self.1.clone())
+    }
+}
 
 #[derive(Default, Clone)]
 pub struct Do3(Don, Don, Don);
@@ -367,6 +385,15 @@ pub fn do3(x: f32, y: f32, z: f32) -> Do3 {
 impl Do3 {
     pub fn f(self) -> (f32, f32, f32) {
         (self.0.into(), self.1.into(), self.2.into())
+    }
+    pub fn flip_x(self) -> Self {
+        Self(-self.0, self.1, self.2)
+    }
+    pub fn flip_y(self) -> Self {
+        Self(self.0, -self.1, self.2)
+    }
+    pub fn flip_z(self) -> Self {
+        Self(self.0, self.1, -self.2)
     }
 }
 impl Add<f32> for Do3 {
@@ -415,6 +442,18 @@ impl Div for Do3 {
     type Output = Self;
     fn div(self, rhs: Self) -> Self::Output {
         Do3(self.0 / rhs.0, self.1 / rhs.1, self.2 / rhs.2)
+    }
+}
+impl Neg for Do3 {
+    type Output = Do3;
+    fn neg(self) -> Self::Output {
+        Self(-self.0, -self.1, -self.2)
+    }
+}
+impl Neg for &Do3 {
+    type Output = Do3;
+    fn neg(self) -> Self::Output {
+        Do3(-self.0.clone(), -self.1.clone(), -self.2.clone())
     }
 }
 
